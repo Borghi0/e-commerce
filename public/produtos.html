@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CRUD de Produtos</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/produtos.js" defer></script>
+</head>
+<body>
+    <h1>CRUD de Produtos</h1>
+    <nav>
+        <a href="vendedores.html">Vendedores</a> |
+        <a href="categorias.html">Categorias</a> |
+        <a href="produtos.html">Produtos</a>
+    </nav>
+
+    <p id="mensagem" role="status"></p>
+
+    <form id="form">
+        <input type="hidden" id="id">
+
+        <label for="nome">Nome *</label>
+        <input id="nome">
+
+        <label for="descricao">Descrição</label>
+        <textarea id="descricao" rows="3"></textarea>
+
+        <label for="preco">Preço</label>
+        <input id="preco" type="number" min="0" step="0.01">
+
+        <label for="quantidade">Quantidade</label>
+        <input id="quantidade" type="number" min="0" step="1">
+
+        <label for="categoriaId">Categoria</label>
+        <select id="categoriaId">
+            <option value="">Carregando categorias...</option>
+        </select>
+
+        <label for="vendedorId">Vendedor</label>
+        <select id="vendedorId">
+            <option value="">Carregando vendedores...</option>
+        </select>
+
+        <button type="submit">Salvar produto</button>
+        <button type="button" onclick="limpar()">Limpar</button>
+    </form>
+
+    <section>
+        <h2>Produtos cadastrados</h2>
+        <button onclick="listar()">Atualizar lista</button>
+        <div class="tabela">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Descrição</th>
+                        <th>Preço</th>
+                        <th>Estoque</th>
+                        <th>Categoria ID</th>
+                        <th>Vendedor ID</th>
+                        <th>ID</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="tabela"></tbody>
+            </table>
+        </div>
+    </section>
+</body>
+</html>

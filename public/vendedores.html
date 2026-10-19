@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CRUD de Vendedores</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/vendedores.js" defer></script>
+</head>
+<body>
+    <h1>CRUD de Vendedores</h1>
+
+    <nav>
+        <a href="vendedores.html">Vendedores</a> |
+        <a href="categorias.html">Categorias</a> |
+        <a href="produtos.html">Produtos</a>
+    </nav>
+
+    <p id="mensagem" role="status"></p>
+
+    <form id="form">
+        <input type="hidden" id="id">
+
+        <label for="nome">Nome *</label>
+        <input id="nome">
+
+        <label for="email">E-mail *</label>
+        <input id="email" type="email">
+
+        <label for="telefone">Telefone</label>
+        <input id="telefone">
+
+        <button type="submit">Salvar</button>
+        <button type="button" id="btnLimpar">Limpar</button>
+    </form>
+
+    <section>
+        <h2>Vendedores cadastrados</h2>
+
+        <button type="button" id="btnAtualizar">
+            Atualizar lista
+        </button>
+
+        <div class="tabela">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>E-mail</th>
+                        <th>Telefone</th>
+                        <th>ID</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="tabela"></tbody>
+            </table>
+        </div>
+    </section>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CRUD de Categorias</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/categorias.js" defer></script>
+</head>
+<body>
+    <h1>CRUD de Categorias</h1>
+    <nav>
+        <a href="vendedores.html">Vendedores</a> |
+        <a href="categorias.html">Categorias</a> |
+        <a href="produtos.html">Produtos</a>
+    </nav>
+
+    <p id="mensagem" role="status"></p>
+
+    <form id="form">
+        <input type="hidden" id="id">
+
+        <label for="nome">Nome *</label>
+        <input id="nome">
+
+        <label for="descricao">Descrição</label>
+        <textarea id="descricao" rows="3"></textarea>
+
+        <button type="submit">Salvar categoria</button>
+        <button type="button" onclick="limpar()">Limpar</button>
+    </form>
+
+    <section>
+        <h2>Categorias cadastradas</h2>
+        <button onclick="listar()">Atualizar lista</button>
+        <div class="tabela">
+            <table>
+                <thead>
+                    <tr><th>Nome</th><th>Descrição</th><th>ID</th><th>Ações</th></tr>
+                </thead>
+                <tbody id="tabela"></tbody>
+            </table>
+        </div>
+    </section>
+</body>
+</html>
