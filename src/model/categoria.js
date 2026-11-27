@@ -1,6 +1,15 @@
 const ObjectId = require("mongodb").ObjectId;
 const getDb = require("../database").getDb;
 
+function criarErro(status, mensagem) {
+    const erro = new Error(mensagem);
+
+    erro.status = status;
+    erro.mensagem = mensagem;
+
+    return erro;
+}
+
 class Categoria {
 
     async criar(dados){
@@ -23,7 +32,9 @@ class Categoria {
     async buscarPorId(id) {
         const db = getDb();
 
-        if(!ObjectId.isValid(id)) return null;
+        if(!ObjectId.isValid(id)){
+            throw criarErro(400, "ID da categoria inválido.");
+        }
 
         return await db.collection("categorias").findOne({ _id: new ObjectId(id) });
     }
@@ -32,7 +43,7 @@ class Categoria {
         const db = getDb();
 
         if(!ObjectId.isValid(id)){
-            return null;
+            throw criarErro(400, "ID da categoria inválido.");
         }
 
         const resultado = await db.collection("categorias").updateOne(
@@ -41,14 +52,16 @@ class Categoria {
         );
 
         if(resultado.matchedCount === 0) return null;
-        
+
         return await this.buscarPorId(id);
     }
 
     async excluir(id){
         const db = getDb();
 
-        if(!ObjectId.isValid(id)) return false;
+        if(!ObjectId.isValid(id)){
+            throw criarErro(400, "ID da categoria inválido.");
+        }
 
         const resultado = await db.collection("categorias").deleteOne({ _id: new ObjectId(id) });
 

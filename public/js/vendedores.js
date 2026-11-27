@@ -43,7 +43,7 @@ $("form").addEventListener("submit", async evento => {
     try {
         await api(
             id ? "/vendedores/" + encodeURIComponent(id) : "/vendedores",
-            id ? "PUT" : "POST",
+            "POST",
             dados
         );
 
@@ -102,10 +102,7 @@ async function listar() {
                 }
 
                 try {
-                    await api(
-                        "/vendedores/" + encodeURIComponent(v._id),
-                        "DELETE"
-                    );
+                    await api("/vendedores/" + encodeURIComponent(v._id) + "/excluir", "POST");
 
                     mensagem("Vendedor excluído!");
                     await listar();

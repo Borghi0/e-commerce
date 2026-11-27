@@ -1,5 +1,13 @@
 const vendedorModel = require("../model/vendedor");
-const registrarErro = require("../logger");
+
+function criarErro(status, mensagem) {
+    const erro = new Error(mensagem);
+
+    erro.status = status;
+    erro.mensagem = mensagem;
+
+    return erro;
+}
 
 class VendedorCtrl {
     async criar(req, res, next){
@@ -9,13 +17,11 @@ class VendedorCtrl {
             const telefone = req.body.telefone;
 
             if(!nome || typeof nome !== "string" || !nome.trim()){
-                registrarErro("Validação", "Falha ao inserir vendedor", 'Campo "nome" obrigatório');
-                return res.status(400).json({erro: "O nome do vendedor é obrigatório."});
+                throw criarErro(400, "O nome do vendedor é obrigatório.");
             }
 
             if(!email || typeof email !== "string" || !email.trim()){
-                registrarErro("Validação", "Falha ao inserir vendedor", 'Campo "email" obrigatório');
-                return res.status(400).json({erro: "O e-mail do vendedor é obrigatório."});
+                throw criarErro(400, "O e-mail do vendedor é obrigatório.");
             }
 
             const vendedor = await vendedorModel.criar({
@@ -27,7 +33,6 @@ class VendedorCtrl {
             return res.status(201).json(vendedor);
 
         }catch(erro){
-            registrarErro(erro.name, "Falha ao inserir vendedor", erro.message);
             next(erro);
         }
     }
@@ -37,7 +42,6 @@ class VendedorCtrl {
             const vendedores = await vendedorModel.listar();
             return res.status(200).json(vendedores);
         }catch(erro){
-            registrarErro(erro.name, "Falha ao listar vendedores", erro.message);
             next(erro);
         }
     }
@@ -49,13 +53,11 @@ class VendedorCtrl {
             );
 
             if(!vendedor){
-                registrarErro("Consulta", "Falha ao buscar vendedor por ID", 'Vendedor não encontrado');
-                return res.status(404).json({erro: "Vendedor não encontrado."});
+                throw criarErro(404, "Vendedor não encontrado.");
             }
 
             return res.status(200).json(vendedor);
         }catch(erro){
-            registrarErro(erro.name, "Falha ao buscar vendedor por ID", erro.message);
             next(erro);
         }
     }
@@ -67,13 +69,11 @@ class VendedorCtrl {
             const telefone = req.body.telefone;
 
             if(!nome || typeof nome !== "string" || !nome.trim()){
-                registrarErro("Validação", "Falha ao atualizar vendedor", 'Campo "nome" obrigatório');
-                return res.status(400).json({erro: "O nome do vendedor é obrigatório."});
+                throw criarErro(400, "O nome do vendedor é obrigatório.");
             }
 
             if(!email || typeof email !== "string" || !email.trim()){
-                registrarErro("Validação", "Falha ao atualizar vendedor", 'Campo "email" obrigatório');
-                return res.status(400).json({erro: "O e-mail do vendedor é obrigatório."});
+                throw criarErro(400, "O e-mail do vendedor é obrigatório.");
             }
 
             const vendedor = await vendedorModel.atualizar(
@@ -86,13 +86,11 @@ class VendedorCtrl {
             );
 
             if(!vendedor){
-                registrarErro("Consulta", "Falha ao atualizar vendedor", "Vendedor não encontrado");
-                return res.status(404).json({erro: "Vendedor não encontrado."});
+                throw criarErro(404, "Vendedor não encontrado.");
             }
 
             return res.status(200).json(vendedor);
         }catch(erro){
-            registrarErro(erro.name, "Falha ao atualizar vendedor", erro.message);
             next(erro);
         }
     }
@@ -102,15 +100,13 @@ class VendedorCtrl {
             const excluido = await vendedorModel.excluir(req.params.id);
 
             if(!excluido){
-                registrarErro("Consulta", "Falha ao excluir vendedor", "Vendedor não encontrado");
-                return res.status(404).json({erro: "Vendedor não encontrado."});
+                throw criarErro(404, "Vendedor não encontrado.");
             }
 
             return res.status(200).json({
                 mensagem: "Vendedor excluído com sucesso."
             });
         }catch(erro){
-            registrarErro(erro.name, "Falha ao excluir vendedor", erro.message);
             next(erro);
         }
     }

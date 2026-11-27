@@ -1,16 +1,21 @@
 {
   "name": "e-commerce",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Sistema de gerenciamento de e-commerce desenvolvido com Node.js, Express e MongoDB.",
+  "main": "src/app.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node src/app.js"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Borghi0/e-commerce.git"
   },
-  "keywords": [],
+  "keywords": [
+    "e-commerce",
+    "nodejs",
+    "express",
+    "mongodb"
+  ],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
@@ -19,6 +24,9 @@
   },
   "homepage": "https://github.com/Borghi0/e-commerce#readme",
   "dependencies": {
+    "bcrypt": "^6.0.0",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
     "mongodb": "^7.7.0"
   }
 }

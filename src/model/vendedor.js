@@ -1,6 +1,15 @@
 const ObjectId = require("mongodb").ObjectId;
 const getDb = require("../database").getDb;
 
+function criarErro(status, mensagem) {
+    const erro = new Error(mensagem);
+
+    erro.status = status;
+    erro.mensagem = mensagem;
+
+    return erro;
+}
+
 class Vendedor {
 
     async criar(dados){
@@ -23,7 +32,9 @@ class Vendedor {
     async buscarPorId(id) {
         const db = getDb();
 
-        if(!ObjectId.isValid(id)) return null;
+        if(!ObjectId.isValid(id)){
+            throw criarErro(400, "ID do vendedor inválido.");
+        }
 
         return await db.collection("vendedores").findOne({ _id: new ObjectId(id) });
     }
@@ -32,7 +43,7 @@ class Vendedor {
         const db = getDb();
 
         if(!ObjectId.isValid(id)){
-            return null;
+            throw criarErro(400, "ID do vendedor inválido.");
         }
 
         const resultado = await db.collection("vendedores").updateOne(
@@ -41,14 +52,16 @@ class Vendedor {
         );
 
         if(resultado.matchedCount === 0) return null;
-        
+
         return await this.buscarPorId(id);
     }
 
     async excluir(id){
         const db = getDb();
 
-        if(!ObjectId.isValid(id)) return false;
+        if(!ObjectId.isValid(id)){
+            throw criarErro(400, "ID do vendedor inválido.");
+        }
 
         const resultado = await db.collection("vendedores").deleteOne({ _id: new ObjectId(id) });
 

@@ -41,7 +41,7 @@ $("form").addEventListener("submit", async evento => {
     try {
         await api(
             id ? "/categorias/" + encodeURIComponent(id) : "/categorias",
-            id ? "PUT" : "POST",
+            "POST",
             dados
         );
 
@@ -83,7 +83,8 @@ async function listar() {
             excluir.onclick = async () => {
                 if(!confirm("Deseja excluir esta categoria?")) return;
                 try {
-                    await api("/categorias/" + encodeURIComponent(c._id), "DELETE");
+                    await api("/categorias/" + encodeURIComponent(c._id) + "/excluir", "POST");
+                    
                     mensagem("Categoria excluída!");
                     await listar();
                 } catch(erro) {

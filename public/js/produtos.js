@@ -74,7 +74,7 @@ $("form").addEventListener("submit", async evento => {
     try {
         await api(
             id ? "/produtos/" + encodeURIComponent(id) : "/produtos",
-            id ? "PUT" : "POST",
+            "POST",
             dados
         );
 
@@ -134,7 +134,8 @@ async function listar() {
             excluir.onclick = async () => {
                 if(!confirm("Deseja excluir este produto?")) return;
                 try {
-                    await api("/produtos/" + encodeURIComponent(p._id), "DELETE");
+                    await api("/produtos/" + encodeURIComponent(p._id) + "/excluir", "POST");
+
                     mensagem("Produto excluído!");
                     await listar();
                 } catch(erro) {
